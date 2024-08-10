@@ -1,5 +1,3 @@
-# Achievement Injector Wiki
-
 ## Getting Started
 To write your first configuration file you will first want to analyze how this framework handles input and output of data.
 
@@ -95,3 +93,5 @@ At the moment of writing this - Aug 10th 2024 - these are the supported conditio
 },
 ```
 Keep in mind I'm always looking to add more events, and during the alpha my intention is to finish all the game achievements and then start adding additional events and user-requested events. The properties name might change to make them more uniform, but I will try to keep compatibility via a version parameter after the 1.0 release.
+
+With these informations and the examples that you can find in the [code](https://github.com/xNicklaj/Achievement-Injector/tree/main/Skyrim/Data/AchievementsData) you will surely be able to create your own achievements. For any other question you can contact me either on github, Nexusmods (ItsNicklaj) or Discord (@Nicklaj).
