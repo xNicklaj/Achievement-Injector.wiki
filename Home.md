@@ -1,0 +1,97 @@
+# Achievement Injector Wiki
+
+## Getting Started
+To write your first configuration file you will first want to analyze how this framework handles input and output of data.
+
+The framework will read all the configurations present in `Data/AchievementsData` and will inject the achievements present in the configuration files via the event listeners that are available. Each configuration file refers to a specific plugin, but more on that later.
+
+When an achievement is unlocked, this will be saved in `SKSE/Plugins/AchievementInjector`, and by default achievements are character-based, which means that each character will have its own savefile. It's possible to enable global achievements through the mod configuration menu. These files will contain the data regarding achievements that have been completed or that are ongoing, they will not contain achievements that haven't been started.
+## Folder Structure
+```
+Data/
+├── AchievementsData/
+|   ├── Skyrim.json
+|   ├── ...
+|   └── yourmod.json
+└── SKSE/
+    └── Plugins/
+        └── AchievementInjector/
+            └── UnlockedAchievements_YOURCHARACTER.json
+```
+## JSON file schema
+In this section we will analize the structure of the achievement files that you can implement for your own mods. For reference, we will mostly use as example the Skyrim.json included with the main archive. Take note that all formids are RELATIVE FormIDs, which means that they are made of only six hex digits, and all formids are baseid UNLESS SPECIFIED OTHERWISE.
+```
+{
+  "groupName": "String", // This property is the display name of the group of achievements in the achievement menu
+  "plugin": "String" // This property is the name of the plugin that the forms will refer to, including the extension of the plugin (Eg. "Skyrim.esm"),
+  "achievements": [ // This is the list of achievements for your plugin
+    {
+      "achievementName": "String", // This is the display name of the achievement,
+      "description": "String", // This is the description of the achievement,
+      "joinType": "Enum", // (Optional) This two-state property defines whether you need all conditions to be met ("AND") or some conditions to be met ("OR"). Defaults to "OR".
+      "conditions": [ // List of conditions that will be listened to for the achievement to trigger
+        {
+          "type": "Enum", // This defines what type of listener you want to use for this condition
+          ...args
+        },
+        ...
+      ]
+
+    }
+  ]
+}
+```
+## List of conditions and arguments
+At the moment of writing this - Aug 10th 2024 - these are the supported conditions and their relative arguments:
+```
+{
+  "type": "QuestStageDone", // Triggers when the character completes a specific stage of a  quest
+  "questID": "String", // FormID of the quest
+  "stage": "Integer", // Stage that you want the trigger to be in
+  "OP": "Enum" // This two state property ("EQ"|"GT") defines whether you want the trigger to be exactly at the specific stage or for all stages greater or equal to the one specified.
+},
+{
+  "type": "PlayerLevel", // Triggers when the player reaches a certain level
+  "level": "Integer" // Level that you want your condition to trigger at
+},
+{
+  "type": "SkillLevel", // This triggers when the character reaches a certain level in a specific skill
+  "skill": "String", // Editor FormID of the skill you want to listen for
+  "level": "Integer" // Level of the skill
+},
+{
+  "type": "ItemCrafted", // Triggers when the player crafts an item with a specific formid. This includes cooking, alchemy and smithing.
+  "itemID": "String" // FormID of the item to craft.
+},
+{
+  "type": "LocationDiscovery",
+  "locationName": "String", // Display name of the location that you want the player to find. (eg. "The Serpent Stone")
+  "worldspaceID": "String", // Name of the worldspace the location is in (eg. Tamriel)
+},
+{
+  "type": "ItemInInventory", // This triggers when the player has a specific quantity of a specific item in its inventory.
+  "formID": "String", // FormID of the item you want to refer to (eg. "00000F" for Gold)
+  "quantity": "Integer" // Quantity of the specific item that you want the player to have
+},
+{
+  "type": "PlayerActivation", // Triggers when an actor with a specific reference FormID is activated by the player. Notice that static objects are also actors.
+  "formID": "String" // REFERENCE Form ID of the activator
+},
+{
+  "type": "DragonSoulAbsorbed", // Triggers when the character absorbs a specific quantity of dragon souls.
+  "quantity": "Integer" // Quantity of dragon souls to absorb
+},
+{
+  "type": "FirstEnterCell", // Triggers when the player first enters a cell (does not reset when the player leaves the cell)
+  "cellID": "String" // FormID of the cell 
+},
+{
+  "type": "BookRead", // Triggers when the player reads a specific book or note.
+  "bookName": "String" // Name of the book you want the player to read
+},
+{
+  "type": "ActorDeath", // Triggers when the actor with the REFR formID is killed (not necessarily by the player)
+  "formID": "String" // REFERENCE FormID of the actor
+},
+```
+Keep in mind I'm always looking to add more events, and during the alpha my intention is to finish all the game achievements and then start adding additional events and user-requested events. The properties name might change to make them more uniform, but I will try to keep compatibility via a version parameter after the 1.0 release.
