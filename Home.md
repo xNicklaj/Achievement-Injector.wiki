@@ -46,7 +46,7 @@ At the moment of writing this - Aug 10th 2024 - these are the supported conditio
 ```
 {
   "type": "QuestStageDone", // Triggers when the character completes a specific stage of a  quest
-  "questID": "String", // FormID of the quest
+  "formID": "String", // FormID of the quest
   "stage": "Integer", // Stage that you want the trigger to be in
   "OP": "Enum" // This two state property ("EQ"|"GT") defines whether you want the trigger to be exactly at the specific stage or for all stages greater or equal to the one specified.
 },
