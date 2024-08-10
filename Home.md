@@ -19,7 +19,7 @@ Data/
             └── UnlockedAchievements_YOURCHARACTER.json
 ```
 ## JSON file schema
-In this section we will analize the structure of the achievement files that you can implement for your own mods. For reference, we will mostly use as example the Skyrim.json included with the main archive. Take note that all formids are RELATIVE FormIDs, which means that they are made of only six hex digits, and all formids are baseid UNLESS SPECIFIED OTHERWISE.
+In this section we will analize the structure of the achievement files that you can implement for your own mods. For reference, we will mostly use as example the Skyrim.json included with the main archive.
 ```
 {
   "groupName": "String", // This property is the display name of the group of achievements in the achievement menu
@@ -42,7 +42,7 @@ In this section we will analize the structure of the achievement files that you 
 }
 ```
 ## List of conditions and arguments
-At the moment of writing this - Aug 10th 2024 - these are the supported conditions and their relative arguments:
+At the moment of writing this - Aug 10th 2024 - these are the supported conditions and their relative arguments. Keep in mind that all formids are RELATIVE FormIDs, which means that they are made of only six hex digits, and all formids are baseid UNLESS SPECIFIED OTHERWISE.
 ```
 {
   "type": "QuestStageDone", // Triggers when the character completes a specific stage of a  quest
