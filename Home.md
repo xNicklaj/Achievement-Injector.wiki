@@ -30,7 +30,13 @@ In this section we will analize the structure of the achievement files that you 
       "conditions": [ // List of conditions that will be listened to for the achievement to trigger
         {
           "type": "Enum", // This defines what type of listener you want to use for this condition
-          ...args
+          ...args,
+          "onUnlock": [ // (Optional) List of custom code to run when the achievement unlocks
+            {
+              "type": "Enum", // Type of custom code to run, can either be "command" or "papyrus"
+              ...args
+            }
+          ]
         },
         ...
       ]
@@ -93,5 +99,19 @@ At the moment of writing this - Aug 10th 2024 - these are the supported conditio
 },
 ```
 Keep in mind I'm always looking to add more events, and during the alpha my intention is to finish all the game achievements and then start adding additional events and user-requested events. The properties name might change to make them more uniform, but I will try to keep compatibility via a version parameter after the 1.0 release.
+
+## Custom rewards
+It's possible to setup custom rewards for unlocked achievements. Adding these structures to `onUnlock`.
+```
+{
+  "type": "command", // Run a command on unlock
+  "command": "coc qasmoke" // Command to run
+},
+{
+  "type": "papyrus", // Run a function inside a papyrus script on unlock
+  "script": "scriptname", // Name of the script
+  "function": "function_name" // Name of the function
+}
+```
 
 With these informations and the examples that you can find in the [code](https://github.com/xNicklaj/Achievement-Injector/tree/main/Skyrim/Data/AchievementsData) you will surely be able to create your own achievements. For any other question you can contact me either on github, Nexusmods (ItsNicklaj) or Discord (@Nicklaj).
