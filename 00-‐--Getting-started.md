@@ -101,6 +101,11 @@ Note about backwards discovery: Not all condition types support checking whether
   "formID": "String" // REFERENCE FormID of the actor
 },
 {
+  "type": "QueryStatValue", // Triggers when the Tracked Stat event is triggered by the game (eg. Location Discover). Supports backwards discovery. All tracked stats can be found here: https://ck.uesp.net/w/index.php?title=QueryStat_-_Game&mobileaction=toggle_view_desktop
+  "stat": "String", // Name of the stat
+  "value": "Integer" // Minimum value
+},
+{
   "type": "GlobalVariableStateCondition", // Since Skyrim doesn't trigger any event for this I check this whenever data is loaded (area change, game loaded, save loaded, etc...). Supports backwards discovery.
   "formID": "String", // FormID of the variable.
   "value": "Float" // Float value of the variable (if it's short still use decimals, eg. 4.0 instead of 4
