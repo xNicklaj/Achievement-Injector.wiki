@@ -113,7 +113,7 @@ It's possible to setup custom rewards for unlocked achievements. Adding these st
   "command": "coc qasmoke" // Command to run
 },
 {
-  "type": "papyrus", // Run a function inside a papyrus script on unlock
+  "type": "papyrus", // Run a function inside a papyrus script on unlock (doesn't work yet)
   "script": "scriptname", // Name of the script
   "function": "function_name" // Name of the function
 }
