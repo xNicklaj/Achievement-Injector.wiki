@@ -97,6 +97,11 @@ At the moment of writing this - Aug 10th 2024 - these are the supported conditio
   "type": "ActorDeath", // Triggers when the actor with the REFR formID is killed (not necessarily by the player)
   "formID": "String" // REFERENCE FormID of the actor
 },
+{
+  "type": "GlobalVariableStateCondition", // Since Skyrim doesn't trigger any event for this I check this whenever data is loaded (area change, game loaded, save loaded, etc...)
+  "formID": "String", // FormID of the variable.
+  "value": "Float" // Float value of the variable (if it's short still use decimals, eg. 4.0 instead of 4
+}
 ```
 Keep in mind I'm always looking to add more events, and during the alpha my intention is to finish all the game achievements and then start adding additional events and user-requested events. The properties name might change to make them more uniform, but I will try to keep compatibility via a version parameter after the 1.0 release.
 
