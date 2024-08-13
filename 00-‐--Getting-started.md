@@ -48,19 +48,21 @@ In this section we will analize the structure of the achievement files that you 
 ```
 ## List of conditions and arguments
 At the moment of writing this - Aug 10th 2024 - these are the supported conditions and their relative arguments. Keep in mind that all formids are RELATIVE FormIDs, which means that they are made of only six hex digits, and all formids are baseid UNLESS SPECIFIED OTHERWISE.
+
+Note about backwards discovery: Not all condition types support checking whether that event has already happened or not. In the list, I specify which do.
 ```
 {
-  "type": "QuestStageDone", // Triggers when the character completes a specific stage of a  quest
+  "type": "QuestStageDone", // Triggers when the character completes a specific stage of a quest. Supports backwards discovery for GT.
   "formID": "String", // FormID of the quest
   "stage": "Integer", // Stage that you want the trigger to be in
-  "OP": "Enum" // This two state property ("EQ"|"GT") defines whether you want the trigger to be exactly at the specific stage or for all stages greater or equal to the one specified.
+  "OP": "Enum" // This two state property ("EQ"|"GT") defines whether you want the trigger to be exactly at the specific stage or for all stages greater or equal to the one specified. Defaults to GT.
 },
 {
-  "type": "PlayerLevel", // Triggers when the player reaches a certain level
+  "type": "PlayerLevel", // Triggers when the player reaches a certain level. Supports backwards discovery.
   "level": "Integer" // Level that you want your condition to trigger at
 },
 {
-  "type": "SkillLevel", // This triggers when the character reaches a certain level in a specific skill
+  "type": "SkillLevel", // This triggers when the character reaches a certain level in a specific skill. Supports backwards discovery.
   "skill": "String", // Editor FormID of the skill you want to listen for
   "level": "Integer" // Level of the skill
 },
@@ -69,7 +71,7 @@ At the moment of writing this - Aug 10th 2024 - these are the supported conditio
   "itemID": "String" // FormID of the item to craft.
 },
 {
-  "type": "LocationDiscovery",
+  "type": "LocationDiscovery", // Triggers when the player finds a location. Supports backwards discovery.
   "locationID": "String", // Display name of the location that you want the player to find. (eg. "The Serpent Stone")
   "worldspaceID": "String", // Name of the worldspace the location is in (eg. Tamriel)
 },
@@ -83,7 +85,7 @@ At the moment of writing this - Aug 10th 2024 - these are the supported conditio
   "formID": "String" // REFERENCE Form ID of the activator
 },
 {
-  "type": "DragonSoulAbsorbed", // Triggers when the character absorbs a specific quantity of dragon souls.
+  "type": "DragonSoulAbsorbed", // Triggers when the character absorbs a specific quantity of dragon souls. Supports backwards discovery.
   "quantity": "Integer" // Quantity of dragon souls to absorb
 },
 {
@@ -95,11 +97,11 @@ At the moment of writing this - Aug 10th 2024 - these are the supported conditio
   "bookName": "String" // Name of the book you want the player to read
 },
 {
-  "type": "ActorDeath", // Triggers when the actor with the REFR formID is killed (not necessarily by the player)
+  "type": "ActorDeath", // Triggers when the actor with the REFR formID is killed (not necessarily by the player). Supports backwards discovery.
   "formID": "String" // REFERENCE FormID of the actor
 },
 {
-  "type": "GlobalVariableStateCondition", // Since Skyrim doesn't trigger any event for this I check this whenever data is loaded (area change, game loaded, save loaded, etc...)
+  "type": "GlobalVariableStateCondition", // Since Skyrim doesn't trigger any event for this I check this whenever data is loaded (area change, game loaded, save loaded, etc...). Supports backwards discovery.
   "formID": "String", // FormID of the variable.
   "value": "Float" // Float value of the variable (if it's short still use decimals, eg. 4.0 instead of 4
 }
