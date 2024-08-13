@@ -9,3 +9,16 @@ All formids in conditions usually refer (and are checked against) to the plugin 
   }
 ],
 ```
+## Custom rewards
+It's possible to setup custom rewards for unlocked achievements. Adding these structures to `onUnlock`.
+```
+{
+  "type": "command", // Run a command on unlock
+  "command": "coc qasmoke" // Command to run
+},
+{
+  "type": "papyrus", // Run a function inside a papyrus script on unlock (doesn't work yet)
+  "script": "scriptname", // Name of the script
+  "function": "function_name" // Name of the function
+}
+```
