@@ -27,6 +27,8 @@ In this section we will analize the structure of the achievement files that you 
       "achievementName": "String", // This is the display name of the achievement,
       "description": "String", // This is the description of the achievement,
       "joinType": "Enum", // (Optional) This two-state property defines whether you need all conditions to be met ("AND") or some conditions to be met ("OR"). Defaults to "OR".
+      "showPopup": "Bool", // (Optional) Whether to show the popup on achievement unlock. Defaults to True.
+      "notificationSound": "String", // Editor ID of the sound you want to trigger. Defaults to whatever the user has selected in the MCM.
       "conditions": [ // List of conditions that will be listened to for the achievement to trigger
         {
           "type": "Enum", // This defines what type of listener you want to use for this condition
