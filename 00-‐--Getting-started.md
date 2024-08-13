@@ -70,7 +70,7 @@ At the moment of writing this - Aug 10th 2024 - these are the supported conditio
 },
 {
   "type": "LocationDiscovery",
-  "locationName": "String", // Display name of the location that you want the player to find. (eg. "The Serpent Stone")
+  "locationID": "String", // Display name of the location that you want the player to find. (eg. "The Serpent Stone")
   "worldspaceID": "String", // Name of the worldspace the location is in (eg. Tamriel)
 },
 {
