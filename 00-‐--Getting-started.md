@@ -101,6 +101,16 @@ Note about backwards discovery: Not all condition types support checking whether
   "formID": "String" // REFERENCE FormID of the actor
 },
 {
+  "type": "BaseActorDeath", // Triggers when you kill a specific quantity of an enemy with the specified formid or name.
+  "name": "String", // Name of the entity (eg. Bandit)
+  "formID": "String", // (Optional) If you want to capture a specific instance of enemy using form id, use this. This will override the name.
+  "quantity": "Integer" // How many enemies of this tipe you need to kill
+},
+{
+  "type": "SpellLearned", // Triggers when the player learns a specific spell
+  "formID": "String" // FormID of the spell to learn.
+},
+{
   "type": "QueryStatValue", // Triggers when the Tracked Stat event is triggered by the game (eg. Location Discover). Supports backwards discovery. All tracked stats can be found here: https://ck.uesp.net/w/index.php?title=QueryStat_-_Game&mobileaction=toggle_view_desktop
   "stat": "String", // Name of the stat
   "value": "Integer" // Minimum value
