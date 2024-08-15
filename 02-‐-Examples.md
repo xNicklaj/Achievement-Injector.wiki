@@ -15,6 +15,8 @@ If you hover your mouse on the EditorID for a couple of seconds you will get an 
 
 So in our case Iron Dagger has Editor FormID "IronDagger", absolute FormID "0001397E" and relative FormID "01397E". <br/><br/><br/><br/>
 
+You can also fetch FormIDs using xEdit, however as I'm not proficient in that tool it will not be featured here. There is, instead, a simpler way to view FormIDs of most items, characters, objects and enemies in-game, which I will refer to later. For the time being let's assume that you know how to find the FormID of what's relevant for your mod.
+
 ## General JSON Configuration.
 Let's setup the base of the JSON configuration.
 ```
@@ -164,3 +166,85 @@ We can add it to our list using the pluginOverride property.
 }
 ```
 The new condition will force the framework to look for the dagger in the specified plugin, rather than in the base plugin that we defined in the root of the JSON.
+## Example 3 - Listening for the completion of a quest
+Now, Skyrim is full of quests, what if you want to add achievements to a quest? Well the procedure is the same. I'll use as example the achievement "War Hero" from the base game:
+```
+{
+    "achievementName": "War Hero",
+    "description": "Capture Fort Sungard or Fort Greenwall",
+    "conditions": [
+        {
+            "type": "QuestStageDone",
+            "formID": "083042",
+            "stage": 9000
+        }
+    ]
+},
+```
+Here you can see that I'm referring to "083042" (of Skyrim.esm) which is the quest "CWFortSiegeFort".
+Through the creation kit you can see that the last stage of the quest is stage 9000, so if you want to reward an achievement on quest completion you want to use the last stage possible for that specific quest. Most vanilla quests have either 100 or 200, so this is an exception.
+
+A note about vanilla quests is that you can also see most of the quest stages on https://en.uesp.net/wiki/, so if you're working on vanilla content go check it out.
+
+## Example 4 - Achievements granted on character death
+There are two different conditions that you can use to grant achievements on character death, and which to use depends on the implementation of the base mod.
+
+Let's first discuss how actors work (based on my very limited knowledge of the ck). The engines defines many Base Actors that are pretty much templates of NPCs, Objects and Enemies that can be placed on the map. These can be either placed manually on the map or added to a leveled list that will spread them throughout the land.
+
+So let's suppose that you're working on granting achievements upon defeating a boss. Usually bosses are hand-placed, which means that the ReferenceID of that specific actor placement doesn't change, since it's been programmed statically. Now in this case you would normally have to go into the creation kit, open the cell window and see the Reference ID of the actor, or something similar.
+
+My suggestion instead, is that by using [More Informative Console](https://www.nexusmods.com/skyrimspecialedition/mods/19250) we can just go into the cell in-game and check the Reference ID from the console.
+
+If you delve in the sewers of Skyrim Sewers 2 you will see that underneath Whiterun a dragon priest is awaiting the player, let's go pay him a visit.
+
+![SkyrimSE 2024-08-16 00-38-33](https://github.com/user-attachments/assets/dfca9945-801c-4f77-8ed2-dd98ecdeb3f5)
+
+This shows that Jsashe has Reference ID 03D6E7. Notice also that the first two digits aren't 00 but 0A, and More Informative Console also shows you what esp defined the Base Actor and what esp defined the Ref, so in plugin (or pluginOverride) we will need to use "SkyrimSewers.esp".
+
+```
+{
+    "groupName": "Example Group",
+    "plugin": "SkyrimSewers.esp",
+    "achievements": [
+        {
+            "achievementName": "A battle underneath the earth.",
+            "description": "Defeat Jsashe.",
+            "conditions": [
+                {
+                    "type": "ActorDeath",
+                    "formID": "03D6E7"
+                },
+            ]
+        },
+    ]
+}
+```
+Using More Informative Console is a nice way to get FormIDs and plugin in-game without having to open xEdit or the Creation Kit.
+
+If instead you're trying to reference an enemy that has been defined through the Levelled List (sparse enemies like wolves, bandits, etc...), it will be enough to know the name of the enemy to define the BaseActorDeath condition. This is because different "Bandits" derive from different Base Actors (like for different classes of bandits that all have the same name but different properties), so while it's also possible to use the FormID of the BaseActor, that will guarantee that only the death of that specific type of base actor is counted.
+
+![image](https://github.com/user-attachments/assets/f62ef524-eeb7-45be-98c0-4606230326ba)
+
+So if you want the condition to happen every time the player kills a bandit, then probably your best bet is to use the "Bandit" name, if instead they need to kill a specific type of bandit you will need to use the correct FormID and plugin esp.
+
+In case you use the name as parameter, you don't need to specify the plugin.
+
+```
+{
+    "groupName": "Example Group",
+    "plugin": "SkyrimSewers.esp",
+    "achievements": [
+        {
+            "achievementName": "Bandit hunter",
+            "description": "Kill 40 bandits",
+            "conditions": [
+                {
+                    "type": "BaseActorDeath",
+                    "name": "Bandit",
+                    "quantity": 40
+                }
+            ]
+        },
+    ]
+}
+```
