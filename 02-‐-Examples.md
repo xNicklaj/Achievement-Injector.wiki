@@ -2,7 +2,7 @@
 One thing that you will need to know across the board to create your own achievements is knowing how to find FormIDs. If you're an experienced modder you can skip to the next section.
 
 <img src="https://github.com/user-attachments/assets/161926c6-d678-42d2-9ed2-1e65456c8abf" align="left"/>
-
+<br/>
 Let's start by loading up the Creation Kit and let's take as example the simplest of items: Iron Dagger.
 
 First you need to use the icon in the top-left corner of your menu to choose what plugins to load. If you're looking for items in mods you will need to load those too, in this case the Iron Dagger is defined in the base game, so let's load only "Skyrim.esm"
@@ -13,7 +13,7 @@ The first column shows you what is called _EditorID_, which is a textual ID or t
 
 If you hover your mouse on the EditorID for a couple of seconds you will get an eight-digit hexadecimal string, called **FormID**. In this string, the first two digits (most significant digits) represent the position in the load order of the mod they are defined in, the remaining six define the relative FormID, which is mostly what you will use to create a configuration.
 
-So in our case Iron Dagger has Editor FormID "IronDagger", absolute FormID "0001397E" and relative FormID "01397E". <br/><br/><br/><br/>
+So in our case Iron Dagger has Editor FormID "IronDagger", absolute FormID "0001397E" and relative FormID "01397E". <br/><br/><br/>
 
 You can also fetch FormIDs using xEdit, however as I'm not proficient in that tool it will not be featured here. There is, instead, a simpler way to view FormIDs of most items, characters, objects and enemies in-game, which I will refer to later. For the time being let's assume that you know how to find the FormID of what's relevant for your mod.
 
@@ -193,7 +193,7 @@ Let's first discuss how actors work (based on my very limited knowledge of the c
 
 So let's suppose that you're working on granting achievements upon defeating a boss. Usually bosses are hand-placed, which means that the ReferenceID of that specific actor placement doesn't change, since it's been programmed statically. Now in this case you would normally have to go into the creation kit, open the cell window and see the Reference ID of the actor, or something similar.
 
-My suggestion instead, is that by using [More Informative Console](https://www.nexusmods.com/skyrimspecialedition/mods/19250) we can just go into the cell in-game and check the Reference ID from the console.
+My suggestion instead, is that by using [More Informative Console](https://www.nexusmods.com/skyrimspecialedition/mods/19250) we can just go into the cell in-game and check the Reference ID from the console. Pair this with [Clicklight](https://www.nexusmods.com/skyrimspecialedition/mods/121555) and you have a fairly robust development-system in-game.
 
 If you delve in the sewers of Skyrim Sewers 2 you will see that underneath Whiterun a dragon priest is awaiting the player, let's go pay him a visit.
 
