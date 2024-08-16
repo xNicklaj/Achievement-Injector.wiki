@@ -72,7 +72,7 @@ Note about backwards discovery: Not all condition types support checking whether
 },
 {
   "type": "LocationDiscovery", // Triggers when the player finds a location. Supports backwards discovery.
-  "locationID": "String", // Display name of the location that you want the player to find. (eg. "The Serpent Stone")
+  "locationID": "String", // Display name of the location that you want the player to find. (eg. "The Serpent Stone") Localization suggested but not required.
   "worldspaceID": "String", // Name of the worldspace the location is in (eg. Tamriel)
 },
 {
@@ -102,7 +102,7 @@ Note about backwards discovery: Not all condition types support checking whether
 },
 {
   "type": "BaseActorDeath", // Triggers when you kill a specific quantity of an enemy with the specified formid or name.
-  "name": "String", // Name of the entity (eg. Bandit)
+  "name": "String", // Name of the entity (eg. Bandit) Localization suggested but not required.
   "formID": "String", // (Optional) If you want to capture a specific instance of enemy using form id, use this. This will override the name.
   "quantity": "Integer" // How many enemies of this tipe you need to kill
 },
