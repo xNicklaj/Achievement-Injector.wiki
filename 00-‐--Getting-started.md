@@ -94,7 +94,7 @@ Note about backwards discovery: Not all condition types support checking whether
 },
 {
   "type": "BookRead", // Triggers when the player reads a specific book or note.
-  "bookName": "String" // Name of the book you want the player to read
+  "bookName": "String" // Name of the book you want the player to read. Localization suggested but not required.
 },
 {
   "type": "ActorDeath", // Triggers when the actor with the REFR formID is killed (not necessarily by the player). Supports backwards discovery.
