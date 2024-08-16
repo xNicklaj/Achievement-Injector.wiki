@@ -13,7 +13,7 @@ The first column shows you what is called _EditorID_, which is a textual ID or t
 
 If you hover your mouse on the EditorID for a couple of seconds you will get an eight-digit hexadecimal string, called **FormID**. In this string, the first two digits (most significant digits) represent the position in the load order of the mod they are defined in, the remaining six define the relative FormID, which is mostly what you will use to create a configuration.
 
-So in our case Iron Dagger has Editor FormID "IronDagger", absolute FormID "0001397E" and relative FormID "01397E". <br/><br/><br/>
+So in our case Iron Dagger has Editor FormID "IronDagger", absolute FormID "0001397E" and relative FormID "01397E". 
 
 You can also fetch FormIDs using xEdit, however as I'm not proficient in that tool it will not be featured here. There is, instead, a simpler way to view FormIDs of most items, characters, objects and enemies in-game, which I will refer to later. For the time being let's assume that you know how to find the FormID of what's relevant for your mod.
 
