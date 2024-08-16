@@ -9,7 +9,7 @@ First you need to use the icon in the top-left corner of your menu to choose wha
 
 In the top left of the object window you can find research filter. Let's search for "IronDagger".
 
-The first column shows you what is called _EditorID_, which is a textual ID or the item. You will never need the second and third column so let's skip to the third, which shows you what type of element that entry is, as example WEAP for weapon, QUST for quest, ANIO for animations, etc... sometimes multiple entries have a similar name but a different form type, so you want to be able to distinguish what you're looking for.
+The first column shows you what is called _EditorID_, which is a textual ID or the item. You will never need the second and third column so let's skip to the fourth, which shows you what type of element that entry is, as example WEAP for weapon, QUST for quest, ANIO for animations, etc... sometimes multiple entries have a similar name but a different form type, so you want to be able to distinguish what you're looking for.
 
 If you hover your mouse on the EditorID for a couple of seconds you will get an eight-digit hexadecimal string, called **FormID**. In this string, the first two digits (most significant digits) represent the position in the load order of the mod they are defined in, the remaining six define the relative FormID, which is mostly what you will use to create a configuration.
 
