@@ -248,3 +248,5 @@ In case you use the name as parameter, you don't need to specify the plugin.
     ]
 }
 ```
+
+There are plenty more condition types, however just these four examples should be enough to give you some sort of basic understanding of the framework and how it works.
