@@ -2,7 +2,7 @@
 One thing that you will need to know across the board to create your own achievements is knowing how to find FormIDs. If you're an experienced modder you can skip to the next section.
 
 <img src="https://github.com/user-attachments/assets/161926c6-d678-42d2-9ed2-1e65456c8abf" align="left"/>
-<br/>
+
 Let's start by loading up the Creation Kit and let's take as example the simplest of items: Iron Dagger.
 
 First you need to use the icon in the top-left corner of your menu to choose what plugins to load. If you're looking for items in mods you will need to load those too, in this case the Iron Dagger is defined in the base game, so let's load only "Skyrim.esm"
