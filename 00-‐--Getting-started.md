@@ -109,8 +109,13 @@ Note about backwards discovery: Not all condition types support checking whether
   "quantity": "Integer" // How many enemies of this tipe you need to kill
 },
 {
-  "type": "SpellLearned", // Triggers when the player learns a specific spell
+  "type": "SpellLearned", // Triggers when the player learns a specific spell. Notice that magic powers are also considered spells in the Creation Kit. Supports backwards discovery.
   "formID": "String" // FormID of the spell to learn.
+},
+{
+  "type": "ShoutLearned", // Triggers when the player learns a specific number of words of a shout. Supports backwards discovery.
+  "formID": "String", // FormID of the shout
+  "words": "Integer" // Number of words required for the achievement to unlock.
 },
 {
   "type": "QueryStatValue", // Triggers when the Tracked Stat event is triggered by the game (eg. Location Discover). Supports backwards discovery. All tracked stats can be found here: https://ck.uesp.net/w/index.php?title=QueryStat_-_Game&mobileaction=toggle_view_desktop
