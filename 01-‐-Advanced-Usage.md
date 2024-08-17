@@ -9,6 +9,24 @@ All formids in conditions usually refer (and are checked against) to the plugin 
   }
 ],
 ```
+## Working with localizations
+If you want to localize your achievements, you can put your localizations in `Data/AchievementsData/Localizations`.
+
+The localization must have the same name of your JSON file and also contain the first two letters of the language to localize, so for `SkyrimSE.json`, my english localization will be `SkyrimSE_EN.txt`.
+
+Localization files are text files that contain a key/value pair for each line, where the key starts with a $ sign, and the separator between key and value is a tab, so as example:
+```
+$Unbound Name   Unbound
+$Unbound Desc   Complete "Unbound"
+$Bleak Name     Bleak Falls Barrow
+$Bleak Desc     Complete "Bleak Falls Barrow"
+```
+is a proper localization for the first two skyrim achievements.
+
+In your JSON file you can call localization by simply inserting $key inside strings. Note that while name and description are always localized, the conditions properties are only localized in those context where they are supposed to be localized.
+
+As example there is no reason for formids to support localization, however if a condition depends on a specific location NAME that can therefore change based on the language, that property supports localization, and while it's not necessary for you to localize it, it would probably be best practice to do so. Examples of such conditions are BaseActorDeath, LocationDiscovery and BookRead, that depend respectively on the name of the base actor, the name of the location and the name of the book.
+
 ## Custom rewards
 It's possible to setup custom rewards for unlocked achievements. Adding these structures to `onUnlock`.
 ```
