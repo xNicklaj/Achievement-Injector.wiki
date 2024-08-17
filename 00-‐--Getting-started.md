@@ -74,6 +74,10 @@ Note about backwards discovery: Not all condition types support checking whether
   "worldspaceID": "String", // Name of the worldspace the location is in (eg. Tamriel)
 },
 {
+  "type": "LocationCleared", // Triggers when a specific location gets cleared
+  "formID": "String" // FormID of the location you want to clear
+},
+{
   "type": "ItemInInventory", // This triggers when the player has a specific quantity of a specific item in its inventory.
   "formID": "String", // FormID of the item you want to refer to (eg. "00000F" for Gold)
   "quantity": "Integer" // Quantity of the specific item that you want the player to have
