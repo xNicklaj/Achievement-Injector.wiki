@@ -7,7 +7,11 @@ When an achievement is unlocked, this will be saved in `SKSE/Plugins/Achievement
 ```
 Data/
 ├── AchievementsData/
-|   ├── Skyrim.json
+|   ├── Localizations/
+|   |   ├── SkyrimSE_EN.txt
+|   |   ├── SkyrimSE_IT.txt
+|   |   └── ...
+|   ├── SkyrimSE.json
 |   ├── ...
 |   └── yourmod.json
 └── SKSE/
