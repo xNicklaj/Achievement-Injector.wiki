@@ -40,3 +40,5 @@ It's possible to setup custom rewards for unlocked achievements. Adding these st
   "function": "function_name" // Name of the function
 }
 ```
+
+This structure can be assigned both inside an achievement, in case you want this to run when an achievement is unlocked, or inside a condition, if you want this to trigger when that specific condition is unlocked.
