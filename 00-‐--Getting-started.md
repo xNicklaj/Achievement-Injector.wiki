@@ -36,12 +36,6 @@ In this section we will analize the structure of the achievement files that you 
         {
           "type": "Enum", // This defines what type of listener you want to use for this condition
           ...args,
-          "onUnlock": [ // (Optional) List of custom code to run when the achievement unlocks
-            {
-              "type": "Enum", // Type of custom code to run, can either be "command" or "papyrus"
-              ...args
-            }
-          ]
         },
         ...
       ]
