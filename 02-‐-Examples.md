@@ -250,3 +250,7 @@ In case you use the name as parameter, you don't need to specify the plugin.
 ```
 
 There are plenty more condition types, however just these four examples should be enough to give you some sort of basic understanding of the framework and how it works.
+
+## FAQ
+### I am using the correct FormID for an enemy / location / spell but the condition isn't triggering.
+Properties are caps sensitive, check that your configuration has the property formid written exactly like this: `formID`. 
