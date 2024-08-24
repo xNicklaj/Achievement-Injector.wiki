@@ -11,6 +11,10 @@ Data/
 |   |   ├── SkyrimSE_EN.txt
 |   |   ├── SkyrimSE_IT.txt
 |   |   └── ...
+|   ├── Icons/
+|   |   ├── SkyrimSE.dds
+|   |   ├── Dawnguard.dds
+|   |   └── ...
 |   ├── SkyrimSE.json
 |   ├── ...
 |   └── yourmod.json
