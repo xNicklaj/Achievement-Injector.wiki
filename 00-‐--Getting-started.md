@@ -129,7 +129,7 @@ Note about backwards discovery: Not all condition types support checking whether
   "value": "Integer" // Minimum value
 },
 {
-  "type": "GlobalVariableStateCondition", // Since Skyrim doesn't trigger any event for this I check this whenever data is loaded (area change, game loaded, save loaded, etc...). Supports backwards discovery.
+  "type": "GlobalVariableState", // Since Skyrim doesn't trigger any event for this I check this whenever data is loaded (area change, game loaded, save loaded, etc...). Supports backwards discovery.
   "formID": "String", // FormID of the variable.
   "value": "Float" // Float value of the variable (if it's short still use decimals, eg. 4.0 instead of 4
 }
