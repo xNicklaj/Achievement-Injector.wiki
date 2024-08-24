@@ -23,6 +23,8 @@ Data/
         └── AchievementInjector/
             └── UnlockedAchievements_YOURCHARACTER.json
 ```
+
+Note that to make sure your achievements show up in the Achievement List you will need to provide an icon for your achievement group, that has the same name of your json file.
 ## JSON file schema
 In this section we will analize the structure of the achievement files that you can implement for your own mods. For reference, we will mostly use as example the Skyrim.json included with the main archive.
 ```
