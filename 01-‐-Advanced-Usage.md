@@ -42,3 +42,5 @@ It's possible to setup custom rewards for unlocked achievements. Adding these st
 ```
 
 This structure can be assigned both inside an achievement, in case you want this to run when an achievement is unlocked, or inside a condition, if you want this to trigger when that specific condition is unlocked.
+## Icons
+It's possible to define your own icons for your achievement groups. To do so, place a .dds file with a size of 512x512 (px) and the same name as your json file as shown in the folder structure. This is recommended to make your groups unique to the user, however the framework will default to a default icon in case one isn't found.
