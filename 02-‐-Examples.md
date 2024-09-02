@@ -253,7 +253,7 @@ There are plenty more condition types, however just these four examples should b
 
 ## FAQ
 ### I am using the correct FormID for an enemy / location / spell but the condition isn't triggering.
-Properties are caps sensitive, check that your configuration has the property formid written exactly like this: `formID`. 
+Properties are case sensitive, check that your configuration has the property formid written exactly like this: `formID`. 
 ### My mod requires a custom condition, can you add it?
 Writing a condition can take a couple of hours to different days, to being straight up not possible depending on your request. If you feel that your achievement cannot be written as a combination of the current conditions hit me up on nexus, github or discord and explain me what you need!
 ### I've created a .dds icon but it won't show up.
