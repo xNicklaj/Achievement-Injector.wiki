@@ -29,6 +29,7 @@ In this section we will analize the structure of the achievement files that you 
 {
   "groupName": "String", // This property is the display name of the group of achievements in the achievement menu
   "plugin": "String" // This property is the name of the plugin that the forms will refer to, including the extension of the plugin (Eg. "Skyrim.esm"),
+  "hideAchievements": "Bool" // (Optional) Hides the achievement group from the menu, defaults to true.
   "achievements": [ // This is the list of achievements for your plugin
     {
       "achievementName": "String", // This is the display name of the achievement,
