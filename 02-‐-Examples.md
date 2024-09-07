@@ -251,7 +251,7 @@ In case you use the name as parameter, you don't need to specify the plugin.
 
 There are plenty more condition types, however just these four examples should be enough to give you some sort of basic understanding of the framework and how it works.
 
-## Example 05 - Handling QuestStageDone
+## Example 5 - Handling QuestStageDone
 If you looked closely at the format for quest conditions you might have noticed an OP property. What the heck is this? Let's explain it by taking a specific vanilla quest in consideration.
 
 Say that I want to track whether the player has finished the quest "[The House of Horror](https://en.uesp.net/wiki/Skyrim:The_House_of_Horrors)" by receiving the Mace of Molag Bal. Depending on the player action this item is missable. 
