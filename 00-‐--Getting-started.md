@@ -58,7 +58,7 @@ Note about backwards discovery: Not all condition types support checking whether
   "type": "QuestStageDone", // Triggers when the character completes a specific stage of a quest. Supports backwards discovery for GT.
   "formID": "String", // FormID of the quest
   "stage": "Integer", // Stage that you want the trigger to be in
-  "OP": "Enum" // This two state property ("EQ"|"GT") defines whether you want the trigger to be exactly at the specific stage or for all stages greater or equal to the one specified. Defaults to GT.
+  "operation": "Enum" // This two state property ("=="|">=") defines whether you want the trigger to be exactly at the specific stage or for all stages greater or equal to the one specified. Defaults to >=.
 },
 {
   "type": "PlayerLevel", // Triggers when the player reaches a certain level. Supports backwards discovery.
