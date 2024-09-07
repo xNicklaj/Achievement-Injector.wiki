@@ -251,12 +251,15 @@ In case you use the name as parameter, you don't need to specify the plugin.
 
 There are plenty more condition types, however just these four examples should be enough to give you some sort of basic understanding of the framework and how it works.
 
-## Example 03 - Handling QuestStageDone
+## Example 05 - Handling QuestStageDone
 If you looked closely at the format for quest conditions you might have noticed an OP property. What the heck is this? Let's explain it by taking a specific vanilla quest in consideration.
+
 Say that I want to track whether the player has finished the quest "[The House of Horror](https://en.uesp.net/wiki/Skyrim:The_House_of_Horrors)" by receiving the Mace of Molag Bal. Depending on the player action this item is missable. 
 Stage 200 means the mace has been obtained, while stage 500 and 550 mean that the mace has not been received. When the game finishes the quest and misses the mace, the game will advance the quest from stage 140 to stage 500 or 550 depending on the player action.
+
 Now the default OP value is GT which means "Greater Than", and what I do is a simple operation QuestStage >= Value, but you can see that using this operation, stage 500 will yield the achievement even if the mace of molag bal has not been received, since 500 >= 200.
 If instead you use the OP value EQ, which means "Equals", the framework analyzes state of the quest on change, and if the stage 200 is skipped it will simply not trigger.
+
 This does however mean that there is not backwards detection, so I cannot detect if the quest has already been completed with the determined stage or not, so keep this in mind.
 
 
