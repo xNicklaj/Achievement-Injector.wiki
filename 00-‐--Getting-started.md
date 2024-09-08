@@ -24,7 +24,7 @@ Data/
             └── UnlockedAchievements_YOURCHARACTER.json
 ```
 ## JSON file schema
-In this section we will analize the structure of the achievement files that you can implement for your own mods. For reference, we will mostly use as example the Skyrim.json included with the main archive.
+In this section we will analyze the structure of the achievement files that you can implement for your own mods. For reference, we will mostly use as example the Skyrim.json included with the main archive.
 ```
 {
   "groupName": "String", // This property is the display name of the group of achievements in the achievement menu
