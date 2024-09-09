@@ -29,10 +29,26 @@ As example there is no reason for formids to support localization, however if a 
 
 ## Hidden descriptions
 Most of the achievement platforms support one way or another to hide the description of your achievement until unlocked. I've implemented the same in achievement injector. All you have to do is add:
-```json
+```
 "hideDescription": true
 ```
 to the structure of your achievement. The users will be able to see the description, if they choose to do so by enabling "Show Hidden Achievements" in the MCM menu.
+
+Example:
+```
+{
+	"achievementName": "The last one standing",
+	"description": "Defeat all members of the Sinister Seven",
+        "hideDescription": true,
+	"conditions": [
+		{
+			"type": "QuestStageDone",
+			"formID": "0130D4",
+			"stage": 20
+		}
+	]
+}
+```
 
 ## Custom rewards
 It's possible to setup custom rewards for unlocked achievements. Adding these structures to `onUnlock`.
