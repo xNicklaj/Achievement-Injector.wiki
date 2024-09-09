@@ -133,7 +133,7 @@ Note about backwards discovery: Not all condition types support checking whether
   "value": "Float" // Float value of the variable (if it's short still use decimals, eg. 4.0 instead of 4
 },
 {
-  "type": "AchievementUnlocked", // This event gets triggered when an achievement is unlocked. Useful if you want a "unlock all achievements" condition.
+  "type": "AchievementUnlocked", // This event gets triggered when an achievement is unlocked. Useful if you want a "unlock all achievements" condition. Supports backwards discovery.
   "name": "String", // Name of the achievement to unlock
   "group": "String" // (Optional) Name of the json file containing the achievement. It defaults to the current json file, so if you want to refer to your achievements you can leave it blank.
 }
