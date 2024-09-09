@@ -131,6 +131,11 @@ Note about backwards discovery: Not all condition types support checking whether
   "type": "GlobalVariableState", // Since Skyrim doesn't trigger any event for this I check this whenever data is loaded (area change, game loaded, save loaded, etc...). Supports backwards discovery.
   "formID": "String", // FormID of the variable.
   "value": "Float" // Float value of the variable (if it's short still use decimals, eg. 4.0 instead of 4
+},
+{
+  "type": "AchievementUnlocked", // This event gets triggered when an achievement is unlocked. Useful if you want a "unlock all achievements" condition.
+  "name": "String", // Name of the achievement to unlock
+  "group": "String", // (Optional) Name of the json file containing the achievement. It defaults to the current json file, so if you want to refer to your achievements you can leave it blank.
 }
 ```
 Keep in mind I'm always looking to add more events, and during the alpha my intention is to finish all the game achievements and then start adding additional events and user-requested events. The properties name might change to make them more uniform, but I will try to keep compatibility via a version parameter after the 1.0 release.
