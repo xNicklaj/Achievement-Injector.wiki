@@ -27,6 +27,13 @@ In your JSON file you can call localization by simply inserting $key inside stri
 
 As example there is no reason for formids to support localization, however if a condition depends on a specific location NAME that can therefore change based on the language, that property supports localization, and while it's not necessary for you to localize it, it would probably be best practice to do so. Examples of such conditions are BaseActorDeath, LocationDiscovery and BookRead, that depend respectively on the name of the base actor, the name of the location and the name of the book.
 
+## Hidden descriptions
+Most of the achievement platforms support one way or another to hide the description of your achievement until unlocked. I've implemented the same in achievement injector. All you have to do is add:
+```json
+"hideDescription": true
+```
+to the structure of your achievement. The users will be able to see the description, if they choose to do so by enabling "Show Hidden Achievements" in the MCM menu.
+
 ## Custom rewards
 It's possible to setup custom rewards for unlocked achievements. Adding these structures to `onUnlock`.
 ```
