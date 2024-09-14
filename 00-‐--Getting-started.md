@@ -61,6 +61,11 @@ Note about backwards discovery: Not all condition types support checking whether
   "operation": "Enum" // This two state property ("=="|">=") defines whether you want the trigger to be exactly at the specific stage or for all stages greater or equal to the one specified. Defaults to >=.
 },
 {
+  "type": "QuestObjectiveDone", // Triggers when the stage of the quest changes and compares the objective to the requested one. Doesn't support backwards discovery.
+  "formID": "String", // FormID of the quest
+  "objective": "Integer" // Index of the objective that should trigger
+},
+{
   "type": "PlayerLevel", // Triggers when the player reaches a certain level. Supports backwards discovery.
   "level": "Integer" // Level that you want your condition to trigger at
 },
