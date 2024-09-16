@@ -68,4 +68,4 @@ This structure can be assigned both inside an achievement, in case you want this
 ## Icons
 It's possible to define your own icons for your achievement groups. To do so, place a .dds file with a size of 512x512 (px) and the same name as your json file as shown in the folder structure. The compression should be at most BC3. If your icon isn't displayed **make sure** you're using at most BC3. BC5 and BC7 are currently not supported.
 
-This is recommended to make your groups unique to the user, however the framework will default to a default icon in case one isn't found.
+This is recommended to make your groups appear more unique to the end user, however, the framework will use a default icon in case one isn't found.
