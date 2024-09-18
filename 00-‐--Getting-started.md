@@ -1,6 +1,6 @@
 To write your first configuration file you will first want to analyze how this framework handles input and output of data.
 
-The framework will read all the configurations present in `Data/AchievementsData` and will inject the achievements present in the configuration files via the event listeners that are available. Each configuration file refers to a specific plugin, but more on that later.
+The framework will read all the configurations present in `Data/SKSE/Plugins/AchievementsData` and will inject the achievements present in the configuration files via the event listeners that are available. Each configuration file refers to a specific plugin, but more on that later.
 
 When an achievement is unlocked, this will be saved in `SKSE/Plugins/AchievementInjector`, and by default achievements are character-based, which means that each character will have its own savefile. It's possible to enable global achievements through the mod configuration menu. These files will contain the data regarding achievements that have been completed or that are ongoing, they will not contain achievements that haven't been started.
 ## Folder Structure
