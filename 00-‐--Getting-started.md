@@ -5,7 +5,7 @@ The framework will read all the configurations present in `Data/AchievementsData
 When an achievement is unlocked, this will be saved in `SKSE/Plugins/AchievementInjector`, and by default achievements are character-based, which means that each character will have its own savefile. It's possible to enable global achievements through the mod configuration menu. These files will contain the data regarding achievements that have been completed or that are ongoing, they will not contain achievements that haven't been started.
 ## Folder Structure
 ```
-Data/
+SKSE/Plugins/
 ├── AchievementsData/
 |   ├── Localizations/
 |   |   ├── SkyrimSE_EN.txt
