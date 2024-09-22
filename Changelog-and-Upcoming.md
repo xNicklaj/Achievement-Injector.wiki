@@ -2,5 +2,6 @@ This page will describe the changelog for mod authors. This means that here you 
 
 1.1 (upcoming):
 - You can now use **EditorIDs** in `BaseActorDeath` to select the actor. The property name for this is `editorID`. The priority order for property usage is Name > EditorID > FormID.
+
 1.0:
 - Initial release
