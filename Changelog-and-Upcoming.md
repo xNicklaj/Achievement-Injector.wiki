@@ -3,6 +3,7 @@ This page will describe the changelog for mod authors. This means that here you 
 ## 1.1 (upcoming):
 - You can now use **EditorIDs** in `BaseActorDeath` to select the actor. The property name for this is `editorID`. The priority order for property usage is `FormID > EditorID > Name`.
 - You can now use the `ObjectState` condition, which will analyze whether an object is enabled or not. 
+- You can now use trigger achievements via PapyrusAPI with the function `UnlockAchievement `in `AchievementInjectorScript`.
 
 ## 1.0:
 - Initial release
@@ -14,6 +15,14 @@ This page will show the upcoming features and will be merged in the wiki once th
 {
     "type": "ObjectState", // This will trigger when the player changes worldspace or a save is loaded, and check the state of the object reference. Supports backwards discovery.
     "formID": "String", // FormID of the object to analyze
-    "enabled": "Boolean", // State of the object reference (true for enabled, false for disabled).
+    "enabled": "Boolean" // State of the object reference (true for enabled, false for disabled).
+}
+```
+## PapyrusAPI
+With PapyrusAPI you can unlock achievements via Papyrus code. You will need to calle the function `UnlockAchievement(String name, String group)` in `AchievementInjectorScript`.
+The framework discards listeners on achievements that don't have any condition, so you I've introduced a new pseudo-condition type:
+```
+{
+    "type": "PapyrusBinding", // This is a pseduo-condition, meaning that it won't listen for anything but will allow the framework to detect the achievements as enabled to be then triggered via papyrus. Doesn't support backwards discovery.
 }
 ```
