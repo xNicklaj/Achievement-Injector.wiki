@@ -6,6 +6,7 @@ This page will describe the changelog for mod authors. This means that here you 
 - You can now use trigger achievements via PapyrusAPI with the function `UnlockAchievement` in `AchievementInjectorScript`.
 - You can now set `showInMenu` in the Achievement scope to hide only a specific achievement. The group-wide property `showAchievements` has also been changed to `showInMenu` to make it more coherent.
 - You can now use `formID` in BookRead condition.
+- You can now use console command to unlock achievements if [Custom Console](https://www.nexusmods.com/skyrimspecialedition/mods/113094) is installed.
 ## 1.0:
 - Initial release
 
@@ -28,3 +29,9 @@ The framework discards listeners on achievements that don't have any condition, 
 }
 ```
 In your Papyrus script you should call `AchievementInjectorScripts.UnlockAchievement("Achievement Name", "Group")` where Group is the name of the file (without the extension) containing the achievement (I.E to unlock something in Dawnguard.json, the name of the Group is Dawnguard).
+## Unlock Achievements via console commands
+If [Custom Console](https://www.nexusmods.com/skyrimspecialedition/mods/113094) is properly installed it is possible to use this command to unlock achievements:
+```
+ai uach --name "Achievement Name" --group "AchievementGroup"
+```
+Where the names is the display name of the achievement and the group is the name of the file (SkyrimSE, Dawnguard, etc...).
