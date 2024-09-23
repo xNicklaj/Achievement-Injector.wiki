@@ -3,9 +3,7 @@ This page will describe the changelog for mod authors. This means that here you 
 ## 1.1 (upcoming):
 - You can now use **EditorIDs** in `BaseActorDeath` to select the actor. The property name for this is `editorID`. The priority order for property usage is `FormID > EditorID > Name`.
 - You can now use the `ObjectState` condition, which will analyze whether an object is enabled or not. 
-- You can now use trigger achievements via PapyrusAPI with the function `UnlockAchievement `in `AchievementInjectorScript`.
-- You can now use PapyrusAPI to unlock achievements.
-
+- You can now use trigger achievements via PapyrusAPI with the function `UnlockAchievement` in `AchievementInjectorScript`.
 ## 1.0:
 - Initial release
 
