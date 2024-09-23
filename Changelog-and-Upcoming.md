@@ -4,6 +4,7 @@ This page will describe the changelog for mod authors. This means that here you 
 - You can now use **EditorIDs** in `BaseActorDeath` to select the actor. The property name for this is `editorID`. The priority order for property usage is `FormID > EditorID > Name`.
 - You can now use the `ObjectState` condition, which will analyze whether an object is enabled or not. 
 - You can now use trigger achievements via PapyrusAPI with the function `UnlockAchievement `in `AchievementInjectorScript`.
+- You can now use PapyrusAPI to unlock achievements.
 
 ## 1.0:
 - Initial release
@@ -26,3 +27,4 @@ The framework discards listeners on achievements that don't have any condition, 
     "type": "PapyrusBinding", // This is a pseduo-condition, meaning that it won't listen for anything but will allow the framework to detect the achievements as enabled to be then triggered via papyrus. Doesn't support backwards discovery.
 }
 ```
+In your Papyrus script you should call `AchievementInjectorScripts.UnlockAchievement("Achievement Name", "Group")` where Group is the name of the file (without the extension) containing the achievement (I.E to unlock something in Dawnguard.json, the name of the Group is Dawnguard).
