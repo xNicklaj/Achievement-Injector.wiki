@@ -22,7 +22,7 @@ With PapyrusAPI you can unlock achievements via Papyrus code. You will need to c
 The framework discards listeners on achievements that don't have any condition, so you I've introduced a new pseudo-condition type:
 ```
 {
-    "type": "PapyrusBinding", // This is a pseduo-condition, meaning that it won't listen for anything but will allow the framework to detect the achievements as enabled to be then triggered via papyrus. Doesn't support backwards discovery.
+    "type": "PapyrusBinding", // This is a pseduo-condition, meaning that it won't listen for anything but will allow the framework to detect the achievement as enabled to be then triggered via papyrus. Doesn't support backwards discovery.
 }
 ```
 In your Papyrus script you should call `AchievementInjectorScripts.UnlockAchievement("Achievement Name", "Group")` where Group is the name of the file (without the extension) containing the achievement (I.E to unlock something in Dawnguard.json, the name of the Group is Dawnguard).
