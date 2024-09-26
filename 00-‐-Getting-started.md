@@ -76,7 +76,7 @@ Note about backwards discovery: Not all condition types support checking whether
 },
 {
   "type": "ItemCrafted", // Triggers when the player crafts an item with a specific formid. This includes cooking, alchemy and smithing.
-  "itemID": "String" // FormID of the item to craft.
+  "formID": "String" // FormID of the item to craft.
 },
 {
   "type": "LocationDiscovery", // Triggers when the player finds a location. Supports backwards discovery.
