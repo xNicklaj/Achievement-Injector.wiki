@@ -46,6 +46,6 @@ To use custom, per-achievement icons you need to set the property "icon":
     "conditions": [ ... ]
 }
 ```
-The path in which you need to place your icon is tied to the name of your json file. If your json file is named MyAchievement.json, you will have to place your icon in `Data/SKSE/AchievementsData/Icons/MyAchievements/MyIcon.dds`. This was made to avoid name collisions between different achievement groups.
+The path in which you need to place your icon is tied to the name of your json file. If your json file is named MyAchievements.json, you will have to place your icon in `Data/SKSE/AchievementsData/Icons/MyAchievements/MyIcon.dds`. This was made to avoid name collisions between different achievement groups.
 
 NOTE That if you use the old positioning outside of the SKSE folder, this is not supported, since that's supposed to act as a compatibility layer, not a definitive solution. Move your stuff to `SKSE/Plugins/AchievementsData`.
