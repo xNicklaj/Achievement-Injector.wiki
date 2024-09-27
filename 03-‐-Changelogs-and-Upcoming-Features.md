@@ -7,6 +7,7 @@ This page will describe the changelog for mod authors. This means that here you 
 - You can now set `showInMenu` in the Achievement scope to hide only a specific achievement. The group-wide property `showAchievements` has also been changed to `showInMenu` to make it more coherent.
 - You can now use `formID` in BookRead condition.
 - You can now use console command to unlock achievements if [Custom Console](https://www.nexusmods.com/skyrimspecialedition/mods/113094) is installed.
+- You can now set custom icons per each achievement. 
 ## 1.0:
 - Initial release
 
@@ -35,3 +36,16 @@ If [Custom Console](https://www.nexusmods.com/skyrimspecialedition/mods/113094) 
 ai uach --name "Achievement Name" --group "AchievementGroup"
 ```
 Where the names is the display name of the achievement and the group is the name of the file (SkyrimSE, Dawnguard, etc...).
+## Custom Icons
+To use custom, per-achievement icons you need to set the property "icon":
+```json
+{
+    "achievementName": "MyAchievement",
+    "description": "MyDescription",
+    "icon": "MyIcon.dds",
+    "conditions": [ ... ]
+}
+```
+The path in which you need to place your icon is tied to the name of your json file. If your json file is named MyAchievement.json, you will have to place your icon in "Data/SKSE/AchievementsData/Icons/MyAchievements/MyIcon.dds". This was made to avoid name collisions between different achievement groups.
+
+NOTE That if you use the old positioning outside of the SKSE folder, this is not supported, since that's supposed to act as a compatibility layer, not a definitive solution. Move your stuff to "SKSE/Plugins/AchievementsData".
