@@ -141,6 +141,14 @@ Note about backwards discovery: Not all condition types support checking whether
   "type": "AchievementUnlocked", // This event gets triggered when an achievement is unlocked. Useful if you want a "unlock all achievements" condition. Supports backwards discovery.
   "achievement": "String", // Name of the achievement to unlock
   "group": "String" // (Optional) Name of the json file containing the achievement. It defaults to the current json file, so if you want to refer to your achievements you can leave it blank.
+},
+{
+    "type": "ObjectState", // This will trigger when the player changes worldspace or a save is loaded, and check the state of the object reference. Supports backwards discovery.
+    "formID": "String", // FormID of the object to analyze
+    "enabled": "Boolean" // State of the object reference (true for enabled, false for disabled).
+},
+{
+    "type": "PapyrusBinding", // This is a pseduo-condition, meaning that it won't listen for anything but will allow the framework to detect the achievement as enabled to be then triggered via papyrus. Doesn't support backwards discovery.
 }
 ```
 Keep in mind I'm always looking to add more events, and during the alpha my intention is to finish all the game achievements and then start adding additional events and user-requested events. The properties name might change to make them more uniform, but I will try to keep compatibility via a version parameter after the 1.0 release.
