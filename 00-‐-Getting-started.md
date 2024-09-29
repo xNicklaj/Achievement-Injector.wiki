@@ -29,13 +29,14 @@ In this section we will analyze the structure of the achievement files that you 
 {
   "groupName": "String", // This property is the display name of the group of achievements in the achievement menu
   "plugin": "String" // This property is the name of the plugin that the forms will refer to, including the extension of the plugin (Eg. "Skyrim.esm"),
-  "hideAchievements": "Bool" // (Optional) Hides the achievement group from the menu, defaults to true.
+  "showInMenu": "Bool" // (Optional) Hides the achievement group from the menu, defaults to true.
   "achievements": [ // This is the list of achievements for your plugin
     {
       "achievementName": "String", // This is the display name of the achievement,
       "description": "String", // This is the description of the achievement,
       "joinType": "Enum", // (Optional) This two-state property defines whether you need all conditions to be met ("AND") or some conditions to be met ("OR"). Defaults to "OR".
       "showPopup": "Bool", // (Optional) Whether to show the popup on achievement unlock. Defaults to True.
+      "showInMenu": "Bool", // (Optional) Whether to show the achievement in the achievement menu or not. Defaults to True.
       "notificationSound": "String", // Editor ID of the sound you want to trigger. Defaults to whatever the user has selected in the MCM.
       "conditions": [ // List of conditions that will be listened to for the achievement to trigger
         {
