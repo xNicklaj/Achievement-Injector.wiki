@@ -75,7 +75,7 @@ The framework discards listeners on achievements that don't have any condition, 
 ```
 In your Papyrus script you should call `AchievementInjectorScripts.UnlockAchievement("Achievement Name", "Group")` where Group is the name of the file (without the extension) containing the achievement (I.E to unlock something in Dawnguard.json, the name of the Group is Dawnguard).
 ## Unlock Achievements via console commands
-If [Custom Console](https://www.nexusmods.com/skyrimspecialedition/mods/113094) is properly installed it is possible to use this command to unlock achievements:
+If [Console Utils Extended](https://www.nexusmods.com/skyrimspecialedition/mods/133569) is properly installed it is possible to use this command to unlock achievements:
 ```
 ai uach --name "Achievement Name" --group "AchievementGroup"
 ```
