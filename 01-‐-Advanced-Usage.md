@@ -9,6 +9,18 @@ All formids in conditions usually refer (and are checked against) to the plugin 
   }
 ],
 ```
+## Condition quantities
+As of 1.3.1 all conditions support an attribute that specifies how many time that specific condition must be met. This is useful for actions that the player has to do many times, as example killing the same kind of enemy many times. Here's how it works:
+```
+"conditions": [
+  {
+    "type": "SpellCast",
+    "formID": "012FCD",
+    "quantity": "10"
+  }
+],
+```
+This will make the achievement unlock when the player has cast "Flames" 10 times (not consecutively).
 ## Working with localizations
 If you want to localize your achievements, you can put your localizations in `Data/AchievementsData/Localizations`.
 
