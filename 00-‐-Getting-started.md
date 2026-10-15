@@ -176,6 +176,30 @@ Note about backwards discovery: Not all condition types support checking whether
     "worldspaceID": "String", // Editor ID of the worldspace (eg. Tamriel, DLC2SolstheimWorld)
     "requiredCount": "Integer" // Number of discovered locations required
 },
+{
+    "type": "SpellCast", // Triggers when the player casts a spell. Only casts the game announces count: hand casts, shouts and powers. For spells a script casts on the player, use MagicEffectApplied instead. Progress is saved.
+    "formID": "String", // FormID of the spell
+},
+{
+    "type": "MagicEffectApplied", // Triggers when a magic effect lands on the player, whatever cast it (including scripts). Progress is saved.
+    "formID": "String", // FormID of the MAGIC EFFECT, not the spell. If the spell has several effects, add one condition per effect.
+},
+{
+    "type": "FactionRank", // Triggers when the player is in a faction at a certain rank or higher. Checked on save load and whenever any menu closes, so it also works for factions added by other mods. Supports backwards discovery.
+    "formID": "String", // FormID of the faction
+    "rank": "Integer" // (Optional) Minimum rank in the faction. Defaults to 0 (plain membership).
+},
+{
+    "type": "ItemEquipped", // Triggers when the player equips an item, or is already wearing it when the save loads. It does not reset when the item is unequipped, so several of these with "AND" means "has worn each at some point". Supports backwards discovery.
+    "formID": "String" // FormID of the item
+},
+{
+    "type": "PapyrusVariable", // Triggers when an integer variable or property on a form's script reaches a value. Checked on save load and whenever any menu closes. Supports backwards discovery.
+    "formID": "String", // FormID of the form the script is attached to (eg. a quest)
+    "script": "String", // Name of the script
+    "variable": "String", // Name of the integer variable or property
+    "value": "Integer" // Minimum value of the variable
+},
 ```
 Keep in mind I'm always looking to add more events, my intention is to finish all the game achievements and then start adding additional events and user-requested events. If property names change, I will try to keep old files working.
 
