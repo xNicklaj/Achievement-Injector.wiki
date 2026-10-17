@@ -200,6 +200,11 @@ Note about backwards discovery: Not all condition types support checking whether
     "variable": "String", // Name of the integer variable or property
     "value": "Integer" // Minimum value of the variable
 },
+{
+  "type": "CustomSkillLevel", // Triggers when a skill from Custom Skills Framework (3.0+) reaches a certain level. Requires Custom Skills Framework, otherwise the condition never triggers. Checked when a custom skill increases and whenever any menu closes. Supports backwards discovery.
+  "skill": "String", // ID of the custom skill, as set in its Custom Skills Framework json (if the json has no "id", the file name is used)
+  "level": "Integer" // Level of the skill
+}
 ```
 Keep in mind I'm always looking to add more events, my intention is to finish all the game achievements and then start adding additional events and user-requested events. If property names change, I will try to keep old files working.
 
