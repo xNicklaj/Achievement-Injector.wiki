@@ -27,7 +27,7 @@ Data/SKSE/Plugins/
 ```
 ## JSON file schema
 In this section we will analyze the structure of the achievement files that you can implement for your own mods. For reference, we will mostly use as example the SkyrimSE.json included with the main archive.
-```
+```json
 {
   "groupName": "String", // This property is the display name of the group of achievements in the achievement menu
   "plugin": "String" // This property is the name of the plugin that the forms will refer to, including the extension of the plugin (Eg. "Skyrim.esm"),
