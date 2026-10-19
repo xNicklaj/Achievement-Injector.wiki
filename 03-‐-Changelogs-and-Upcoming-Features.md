@@ -1,6 +1,6 @@
 This page will describe the changelog for mod authors. This means that here you won't find informations about bug fixes but about API additions and changes.
 
-## 1.4.1:
+## 1.4.1 (upcoming):
 - You can now use the operation property in the `GlobalVariableState` and `QueryStatValue` conditions. Accepted values are `>=` (or `GT`) and `==` (or `EQ`). It defaults to `>=`, so existing achievements are unaffected.
 - The locale suffix of localization files is now case-insensitive.
 
