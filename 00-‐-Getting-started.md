@@ -137,13 +137,17 @@ Note about backwards discovery: Not all condition types support checking whether
 {
   "type": "QueryStatValue", // Triggers when the Tracked Stat event is triggered by the game (eg. Location Discover). Supports backwards discovery. All tracked stats can be found here: https://ck.uesp.net/w/index.php?title=QueryStat_-_Game&mobileaction=toggle_view_desktop
   "stat": "String", // Name of the stat
-  "value": "Integer" // Minimum value
+  "value": "Float", // Value to compare the stat against
+  "operation": "Enum" // (Optional) How the stat is compared to value: ">=" (or "GT") for greater or equal, "==" (or "EQ") for exactly equal. Unknown values never match. Defaults to >=.
 },
+
 {
   "type": "GlobalVariableState", // Since Skyrim doesn't trigger any event for this I check this whenever data is loaded (area change, game loaded, save loaded, etc...). Supports backwards discovery.
   "formID": "String", // FormID of the variable.
-  "value": "Float" // Minimum value of the variable (if it's short still use decimals, eg. 4.0 instead of 4)
+  "value": "Float", // Value to compare the variable against (if it's short still use decimals, eg. 4.0 instead of 4)
+  "operation": "Enum" // (Optional) How the variable is compared to value: ">=" (or "GT") for greater or equal, "==" (or "EQ") for exactly equal. Unknown values never match. Defaults to >=.
 },
+
 {
   "type": "AchievementUnlocked", // This event gets triggered when an achievement is unlocked. Useful if you want a "unlock all achievements" condition. Supports backwards discovery.
   "achievement": "String", // Name of the achievement to unlock
