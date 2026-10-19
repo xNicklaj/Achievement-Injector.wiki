@@ -57,7 +57,7 @@ In this section we will analyze the structure of the achievement files that you 
 As of version 1.3.0 these are the supported conditions and their relative arguments. Keep in mind that all formids are RELATIVE FormIDs, which means that they are made of only six hex digits, and all formids are baseid UNLESS SPECIFIED OTHERWISE.
 
 Note about backwards discovery: Not all condition types support checking whether that event has already happened or not. In the list, I specify which do.
-```
+```json
 {
   "type": "QuestStageDone", // Triggers when the character completes a specific stage of a quest. Supports backwards discovery for GT.
   "formID": "String", // FormID of the quest
