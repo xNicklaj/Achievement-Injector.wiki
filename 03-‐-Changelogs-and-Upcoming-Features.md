@@ -1,6 +1,33 @@
 This page will describe the changelog for mod authors. This means that here you won't find informations about bug fixes but about API additions and changes.
 
-## 1.1 (upcoming):
+## 1.4.1:
+- You can now use the operation property in the `GlobalVariableState` and `QueryStatValue` conditions. Accepted values are `>=` (or `GT`) and `==` (or `EQ`). It defaults to `>=`, so existing achievements are unaffected.
+- The locale suffix of localization files is now case-insensitive.
+
+## 1.4.0:
+- You can now use the `SpellCast` condition, which triggers when the player casts a spell. It takes `formID` and an optional quantity (default 1).
+- You can now use the `MagicEffectApplied` condition, which triggers when a magic effect is applied to the player. It takes `formID` and an optional quantity (default 1).
+- You can now use the `PapyrusVariable` condition, which checks the value of a variable in a Papyrus script. It takes `formID`, script, variable and an integer value.
+- You can now use the `FactionRank` condition, which checks the player's rank in a faction. It takes `formID` and an optional rank (default 0).
+- You can now use the `ItemEquipped` condition, which triggers when the player equips an item. It takes `formID`.
+- You can now use the `CustomSkillLevel` condition for skills added by Custom Skills Framework 3.0+. It takes skill and level.
+- You can now localize `groupName` by setting it to a `$key`.
+
+## 1.3.0:
+- You can now use the `HasPerk` condition, which checks whether the player owns a perk. It takes `formID`.
+- You can now use the `HasPerks` condition, which checks whether the player owns enough perks from a list. It takes perks (a list of FormIDs) and threshold.
+- You can now use the `PlayerCrime` condition, which counts crimes committed against a list of factions. It takes factions (a list of FormIDs) and threshold.
+- You can now use the `WorldspaceDiscovery` condition, which counts the locations discovered in a worldspace. It takes `worldspaceID` and requiredCount.
+- You can now use `formID` in the `LocationDiscovery` condition. `locationID` and `worldspaceID` are now optional, and omitting `worldspaceID` matches any worldspace.
+- `ActorDeath` and `PlayerActivation` now match by FormID, and `PlayerActivation` only counts activations made by the player.
+- `BaseActorDeath` now also counts actors spawned from leveled lists.
+- `SpellLearned` now detects spells added without a spell tome.
+- `SkillLevel` now accepts skill names in any case.
+- Saved progress is now keyed by group as well as achievement name, so two groups can use the same achievementName.
+- Achievement files that are malformed or have unusable parameters are now logged and skipped instead of breaking the load.
+## 1.2.0:
+- Localization now applies to Papyrus API results.
+## 1.1:
 - You can now use **EditorIDs** in `BaseActorDeath` to select the actor. The property name for this is `editorID`. The priority order for property usage is `FormID > EditorID > Name`.
 - You can now use the `ObjectState` condition, which will analyze whether an object is enabled or not. 
 - You can now use trigger achievements via PapyrusAPI with the function `UnlockAchievement` in `AchievementInjectorScript`.
