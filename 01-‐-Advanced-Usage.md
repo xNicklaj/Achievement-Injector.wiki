@@ -79,7 +79,7 @@ It's possible to setup custom rewards for unlocked achievements. Adding these st
 
 This structure can be assigned both inside an achievement, in case you want this to run when an achievement is unlocked, or inside a condition, if you want this to trigger when that specific condition is unlocked.
 ## PapyrusAPI
-With PapyrusAPI you can unlock achievements via Papyrus code. You will need to calle the function `UnlockAchievement(String name, String group)` in `AchievementInjectorScript`.
+With PapyrusAPI you can unlock achievements via Papyrus code. You will need to calle the function `UnlockAchievement(String name, String group)` in `AchievementInjectorScripts`.
 The framework discards listeners on achievements that don't have any condition, so you I've introduced a new pseudo-condition type:
 ```
 {
