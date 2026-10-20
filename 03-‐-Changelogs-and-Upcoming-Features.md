@@ -2,6 +2,10 @@ This page will describe the changelog for mod authors. This means that here you 
 
 ## 1.4.1 (upcoming):
 - You can now use the operation property in the `GlobalVariableState` and `QueryStatValue` conditions. Accepted values are `>=` (or `GT`) and `==` (or `EQ`). It defaults to `>=`, so existing achievements are unaffected.
+- `PlayerLevel`, `SkillLevel` and `QuestStageDone` now accept the `operation` property, and all conditions with an `operation` now also accept `<` (`LT`), `<=` (`LE`) and `!=` (`NE`).
+- You can now use `quantity` in the `PlayerActivation` and `ItemCrafted` conditions. It defaults to 1.
+- You can now set `"live": true` on supported state-based conditions to make them non-latching, and `"negate": true` to invert them. See Advanced Usage.
+- You can now set `pluginOverride` on an achievement. Its conditions inherit it unless they set their own.
 - The locale suffix of localization files is now case-insensitive.
 
 ## 1.4.0:

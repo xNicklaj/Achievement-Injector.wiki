@@ -9,6 +9,14 @@ All formids in conditions usually refer (and are checked against) to the plugin 
   }
 ],
 ```
+Plugin overrides can also be set on the achievement itself. Every condition of that achievement inherits it, unless the condition sets its own `pluginOverride`. The priority is condition > achievement > group.
+```
+{
+  "achievementName": "My Achievement",
+  "pluginOverride": "MyPlugin.esp",
+  "conditions": [ ... ]
+}
+```
 ## Condition quantities
 As of 1.3.1 some conditions support an attribute that specifies how many time that specific condition must be met. This is useful for actions that the player has to do many times, as example killing the same kind of enemy many times. Here's how it works:
 ```
@@ -22,6 +30,27 @@ As of 1.3.1 some conditions support an attribute that specifies how many time th
 ```
 This will make the achievement unlock when the player has cast "Flames" 10 times (not consecutively).
 Currently these conditions support quantities: `ItemInInventory`, `DragonSoulAbsorbed`, `BaseActorDeath`, `SpellCast`, `MagicEffectApplied`, `PlayerActivation` and `ItemCrafted`
+## Live and negated conditions
+Normally a condition latches: once it is met, it stays met. Setting `"live": true` makes a condition non-latching instead: it is re-checked every time another condition of the same achievement fires, and only counts if it is true at that moment. `"negate": true` implies `live` and inverts the result, so the condition is met while the check is false.
+```
+"conditions": [
+  {
+    "type": "QuestStageDone",
+    "formID": "0130D4",
+    "stage": 20
+  },
+  {
+    "type": "ItemEquipped",
+    "formID": "012EB7",
+    "negate": true
+  }
+],
+```
+This unlocks when quest stage 20 is reached while the player does not have that item equipped.
+
+Live and negate are supported by: `HasPerk`, `HasPerks`, `ItemEquipped`, `ItemInInventory`, `FactionRank`, `GlobalVariableState`, `QueryStatValue`, `ObjectState`, `QuestStageDone`, `QuestObjectiveDone`, `SpellLearned` and `ShoutLearned`. Other conditions are skipped with a warning in the log.
+
+Live conditions never trigger an unlock by themselves, so an achievement needs at least one non-live condition (otherwise it can never unlock and a warning is logged).
 ## Working with localizations
 If you want to localize your achievements, you can put your localizations in `Data/SKSE/Plugins/AchievementsData/Localizations`.
 
