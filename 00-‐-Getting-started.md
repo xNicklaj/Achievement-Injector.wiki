@@ -71,16 +71,19 @@ Note about backwards discovery: Not all condition types support checking whether
 },
 {
   "type": "PlayerLevel", // Triggers when the player reaches a certain level. Supports backwards discovery.
-  "level": "Integer" // Level that you want your condition to trigger at
+  "level": "Integer", // Level that you want your condition to trigger at
+  "operation": "Enum" // (Optional) How the player level is compared to level: ">=" (or "GT"), "==" (or "EQ"), "<" (or "LT"), "<=" (or "LE") and "!=" (or "NE"). Defaults to >=.
 },
 {
   "type": "SkillLevel", // Triggers when the character reaches a certain level in a specific skill. Supports backwards discovery.
   "skill": "String", // Name of the skill, not case-sensitive. One of: Alchemy, Alteration, Marksman, Block, Conjuration, Destruction, Enchanting, HeavyArmor, Illusion, LightArmor, Lockpicking, OneHanded, Pickpocket, Restoration, Smithing, Sneak, Speechcraft, TwoHanded. Any other name is logged as an error and the condition can never be met.
-  "level": "Integer" // Level of the skill
+  "level": "Integer", // Level of the skill
+  "operation": "Enum" // (Optional) How the skill level is compared to level: ">=" (or "GT"), "==" (or "EQ"), "<" (or "LT"), "<=" (or "LE") and "!=" (or "NE"). Defaults to >=.
 },
 {
   "type": "ItemCrafted", // Triggers when the player crafts an item with a specific formid. This includes cooking, alchemy and smithing.
-  "formID": "String" // FormID of the item to craft.
+  "formID": "String", // FormID of the item to craft.
+  "quantity": "Integer" // (Optional) How many times the item must be crafted. Defaults to 1.
 },
 {
   "type": "LocationDiscovery", // Triggers when the player finds a location. Supports backwards discovery.
@@ -99,7 +102,8 @@ Note about backwards discovery: Not all condition types support checking whether
 },
 {
   "type": "PlayerActivation", // Triggers when an actor with a specific reference FormID is activated by the player. Notice that static objects are also actors.
-  "formID": "String" // REFERENCE Form ID of the activator
+  "formID": "String", // REFERENCE Form ID of the activator
+  "quantity": "Integer" // (Optional) How many times the player must activate it. Defaults to 1.
 },
 {
   "type": "DragonSoulAbsorbed", // Triggers when the character absorbs a specific quantity of dragon souls. Supports backwards discovery.
