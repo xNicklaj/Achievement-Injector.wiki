@@ -23,7 +23,7 @@ As of 1.3.1 some conditions support an attribute that specifies how many time th
 This will make the achievement unlock when the player has cast "Flames" 10 times (not consecutively).
 Currently these conditions support quantities: `ItemInInventory`, `DragonSoulAbsorbed`, `BaseActorDeath`, `SpellCast`, `MagicEffectApplied`, `PlayerActivation` and `ItemCrafted`
 ## Working with localizations
-If you want to localize your achievements, you can put your localizations in `Data/AchievementsData/Localizations`.
+If you want to localize your achievements, you can put your localizations in `Data/SKSE/Plugins/AchievementsData/Localizations`.
 
 The localization must have the same name of your JSON file and also contain the first two letters of the language to localize, so for `SkyrimSE.json`, my english localization will be `SkyrimSE_EN.txt`.
 
