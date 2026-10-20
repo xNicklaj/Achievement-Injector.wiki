@@ -16,7 +16,7 @@ As of 1.3.1 some conditions support an attribute that specifies how many time th
   {
     "type": "SpellCast",
     "formID": "012FCD",
-    "quantity": "10"
+    "quantity": 10
   }
 ],
 ```
