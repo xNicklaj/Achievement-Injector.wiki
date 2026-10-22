@@ -47,26 +47,26 @@ Some things to know:
 ## Asking questions
 To call functions you need to request the interface first. It's not available while the other plugins are still loading, so do it on `kPostLoad` or later.
 ```cpp
-auto* api = AchievementInjectorAPI::RequestInterfaceV2(); // null if Achievement Injector is missing or older than 1.4.2
+auto* api = AchievementInjectorAPI::RequestInterface(); // null if Achievement Injector is missing or older than 1.4.2
 if (api && api->IsUnlocked("SkyrimSE", "Unbound")) {
     // ...
 }
 ```
-`RequestInterface()` gives you the version 1 interface, `RequestInterfaceV2()` gives you the version 2 one, which has everything in version 1 plus the functions below. The list of groups and achievements is ready after `kDataLoaded`, while whether they are unlocked or not is only known once a save is loaded.
+`RequestInterface()` gives you the whole interface, `IAchievementInjector`. The list of groups and achievements is ready after `kDataLoaded`, while whether they are unlocked or not is only known once a save is loaded.
 
-### Version 1
+### Checking and unlocking
 ```cpp
 uint32_t GetVersion();
 bool IsUnlocked(const char* group, const char* name);
 bool Unlock(const char* group, const char* name);
+int64_t GetUnlockTime(const char* group, const char* name);
 ```
 - `IsUnlocked` tells whether the loaded character has that achievement.
 - `Unlock` unlocks it as if its conditions were met, the same as `UnlockAchievement` in Papyrus. It returns false only if the group or the achievement doesn't exist. Unlocking something that's already unlocked does nothing.
+- `GetUnlockTime` returns the unix time at which the character unlocked it, or -1 if it's locked or doesn't exist.
 
-### Version 2
+### Listing
 ```cpp
-int64_t GetUnlockTime(const char* group, const char* name);
-
 uint32_t GetGroupCount();
 size_t   GetGroupId(uint32_t i, char* buf, size_t size);
 uint32_t GetAchievementCount(const char* group);
@@ -76,7 +76,6 @@ size_t   GetAchievementName(const char* group, uint32_t i, char* buf, size_t siz
 size_t GetDescription(const char* group, const char* name, char* buf, size_t size);
 bool   IsHidden(const char* group, const char* name);
 ```
-- `GetUnlockTime` returns the unix time at which the character unlocked it, or -1 if it's locked or doesn't exist.
 - Groups and achievements are listed by index, starting from 0. This includes the ones that are hidden in the menu (`showInMenu`). The achievements of a group are in the same order as in its json file, but the order of the groups can change while the game is running, so don't store group indexes: store the group id.
 - `GetAchievementCount` is the total of a group, `GetUnlockedCount` is how many of them are unlocked.
 - `IsHidden` tells whether the description is hidden until the achievement is unlocked (`hideDescription`).
@@ -103,7 +102,9 @@ for (uint32_t g = 0; g < api->GetGroupCount(); ++g) {
 ```
 
 ## Versions
-`IAchievementInjectorV1` and `IAchievementInjectorV2` will never change once released. When I add something it goes in a new version that builds on the previous one, so a plugin compiled against an older header keeps working with newer versions of Achievement Injector. The other way around isn't true, which is why `RequestInterfaceV2()` gives you `nullptr` if the user has an older version installed: check it and degrade gracefully.
+The interface will never be reordered. When I add something it goes at the end, so a plugin compiled against an older header keeps working with newer versions of Achievement Injector. The other way around isn't true, but you don't have to worry about it unless you use something added after 1.4.2: for those I'll say in which version they appear, and you can check `GetVersion()`.
+
+If you used `IAchievementInjectorV1`, `IAchievementInjectorV2` or `RequestInterfaceV2()` from 1.4.2, replace them with `IAchievementInjector` and `RequestInterface()`. Your plugin keeps working as it is, it's only the names that changed.
 
 ## Papyrus
 Papyrus has less than C++ but the basics are there, in `AchievementInjectorScripts`:
