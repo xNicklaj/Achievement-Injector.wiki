@@ -1,6 +1,12 @@
 This page will describe the changelog for mod authors. This means that here you won't find informations about bug fixes but about API additions and changes.
 
-## 1.4.1 (upcoming):
+## 1.4.2:
+- You can now use the `ConditionsMet` condition, which triggers when a certain number of the conditions in its list are met. It takes `quantity` and `conditions`, and it can be nested. See Advanced Usage.
+- An achievement is now skipped, with the reason written in the log, if it has no conditions, if any of its conditions is invalid or if any of the plugins it refers to is not loaded. This means you can ship achievements for optional mods in the same json. See Advanced Usage.
+- You can now use the C++ API: an SKSE message that is broadcast when an achievement unlocks, and an interface to check whether an achievement is unlocked, unlock it, and list groups and achievements. See "03 - API".
+- You can now use `IsAchievementUnlocked(String name, String group)` in `AchievementInjectorScripts`.
+
+## 1.4.1:
 - You can now use the operation property in the `GlobalVariableState` and `QueryStatValue` conditions. Accepted values are `>=` (or `GT`) and `==` (or `EQ`). It defaults to `>=`, so existing achievements are unaffected.
 - `PlayerLevel`, `SkillLevel` and `QuestStageDone` now accept the `operation` property, and all conditions with an `operation` now also accept `<` (`LT`), `<=` (`LE`) and `!=` (`NE`).
 - You can now use `quantity` in the `PlayerActivation` and `ItemCrafted` conditions. It defaults to 1.

@@ -51,6 +51,63 @@ This unlocks when quest stage 20 is reached while the player does not have that 
 Live and negate are supported by: `HasPerk`, `HasPerks`, `ItemEquipped`, `ItemInInventory`, `FactionRank`, `GlobalVariableState`, `QueryStatValue`, `ObjectState`, `QuestStageDone`, `QuestObjectiveDone`, `SpellLearned` and `ShoutLearned`. Other conditions are skipped with a warning in the log.
 
 Live conditions never trigger an unlock by themselves, so an achievement needs at least one non-live condition (otherwise it can never unlock and a warning is logged).
+## Meeting some of your conditions
+By default an achievement unlocks when any of its conditions is met (`"joinType": "OR"`) or when all of them are (`"AND"`). If you need something in the middle, like "any 2 of these 4 items", you can use the `ConditionsMet` condition:
+```
+"conditions": [
+  {
+    "type": "ConditionsMet",
+    "quantity": 2,
+    "conditions": [
+      { "type": "ItemEquipped", "formID": "012E49" },
+      { "type": "ItemEquipped", "formID": "012E4D" },
+      { "type": "ItemEquipped", "formID": "012E46" },
+      { "type": "ItemEquipped", "formID": "012E4B" }
+    ]
+  }
+],
+```
+This unlocks when the player has worn any 2 of those 4 pieces of armor. The conditions inside are written exactly like the ones of an achievement, with their own `quantity` or `pluginOverride` if they need it. The progress of each one is saved, so the player can wear one piece, save, reload and wear another one later.
+
+Since the conditions inside can be of any type, they can also be another `ConditionsMet`:
+```
+{
+  "type": "ConditionsMet",
+  "quantity": 2,
+  "conditions": [
+    {
+      "type": "ConditionsMet",
+      "quantity": 2,
+      "conditions": [
+        { "type": "ItemEquipped", "formID": "012E49" },
+        { "type": "ItemEquipped", "formID": "012E4D" }
+      ]
+    },
+    { "type": "ItemEquipped", "formID": "012E46" },
+    { "type": "ItemInInventory", "formID": "01397E", "quantity": 1 }
+  ]
+}
+```
+This one needs two of three things: armor and helmet together, the gauntlets, or the dagger.
+
+Keep in mind that:
+- `quantity` must be between 1 and the number of conditions in the list, otherwise the condition is invalid.
+- `live` and `negate` are not supported on the conditions inside.
+- The progress is saved by position. If you reorder, add or remove conditions inside a `ConditionsMet` after players have started the achievement, their progress will end up on the wrong conditions. Add new ones at the end if you really have to.
+- Once it's met, the conditions inside stop listening.
+## Optional achievements
+An achievement is only loaded if it has at least one condition, every one of its conditions is valid and every plugin it refers to (the one in the root structure or any `pluginOverride`) is loaded. Otherwise that achievement is skipped, the reason is written in the log and the rest of the file loads normally. For `ConditionsMet` this includes the conditions inside: if one of them is missing the whole achievement is skipped, rather than unlocking on fewer conditions than you wrote.
+
+This means that you can put achievements for optional mods in the same json as everything else, and they will only exist for the users who have those mods:
+```
+{
+  "achievementName": "Only with MyMod",
+  "description": "Do something in MyMod",
+  "pluginOverride": "MyMod.esp",
+  "conditions": [ ... ]
+}
+```
+If an achievement is meant to be unlocked only from Papyrus or console, give it a `PapyrusBinding` condition (see PapyrusAPI), otherwise it has no conditions and it's skipped.
 ## Working with localizations
 If you want to localize your achievements, you can put your localizations in `Data/SKSE/Plugins/AchievementsData/Localizations`.
 
@@ -109,13 +166,14 @@ It's possible to setup custom rewards for unlocked achievements. Adding these st
 This structure can be assigned both inside an achievement, in case you want this to run when an achievement is unlocked, or inside a condition, if you want this to trigger when that specific condition is unlocked.
 ## PapyrusAPI
 With PapyrusAPI you can unlock achievements via Papyrus code. You will need to calle the function `UnlockAchievement(String name, String group)` in `AchievementInjectorScripts`.
-The framework discards listeners on achievements that don't have any condition, so you I've introduced a new pseudo-condition type:
+The framework skips achievements that don't have any condition, so I've introduced a new pseudo-condition type:
 ```
 {
     "type": "PapyrusBinding", // This is a pseduo-condition, meaning that it won't listen for anything but will allow the framework to detect the achievement as enabled to be then triggered via papyrus. Doesn't support backwards discovery.
 }
 ```
 In your Papyrus script you should call `AchievementInjectorScripts.UnlockAchievement("Achievement Name", "Group")` where Group is the name of the file (without the extension) containing the achievement (I.E to unlock something in Dawnguard.json, the name of the Group is Dawnguard).
+You can also check whether an achievement is unlocked with `AchievementInjectorScripts.IsAchievementUnlocked("Achievement Name", "Group")`, which returns a Bool. If you're writing a C++ plugin you can do a lot more, see "03 - API".
 ## Unlock Achievements via console commands
 If [Console Utils Extended](https://www.nexusmods.com/skyrimspecialedition/mods/133569) is properly installed it is possible to use this command to unlock achievements:
 ```

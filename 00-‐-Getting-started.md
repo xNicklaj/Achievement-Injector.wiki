@@ -54,7 +54,7 @@ In this section we will analyze the structure of the achievement files that you 
 }
 ```
 ## List of conditions and arguments
-As of version 1.3.0 these are the supported conditions and their relative arguments. Keep in mind that all formids are RELATIVE FormIDs, which means that they are made of only six hex digits, and all formids are baseid UNLESS SPECIFIED OTHERWISE.
+As of version 1.4.2 these are the supported conditions and their relative arguments. Keep in mind that all formids are RELATIVE FormIDs, which means that they are made of only six hex digits, and all formids are baseid UNLESS SPECIFIED OTHERWISE.
 
 Note about backwards discovery: Not all condition types support checking whether that event has already happened or not. In the list, I specify which do.
 ```json
@@ -212,6 +212,11 @@ Note about backwards discovery: Not all condition types support checking whether
   "type": "CustomSkillLevel", // Triggers when a skill from Custom Skills Framework (3.0+) reaches a certain level. Requires Custom Skills Framework, otherwise the condition never triggers. Checked when a custom skill increases and whenever any menu closes. Supports backwards discovery.
   "skill": "String", // ID of the custom skill, as set in its Custom Skills Framework json (if the json has no "id", the file name is used)
   "level": "Integer" // Level of the skill
+},
+{
+  "type": "ConditionsMet", // Triggers when a certain number of the conditions in its list are met. The list can contain conditions of any type, including another ConditionsMet. Progress is saved. See Advanced Usage.
+  "quantity": "Integer", // How many of the listed conditions need to be met. It must be between 1 and the number of conditions in the list.
+  "conditions": [ ... ] // The conditions, written exactly like the conditions of an achievement. "live" and "negate" are not supported here.
 }
 ```
 Keep in mind I'm always looking to add more events, my intention is to finish all the game achievements and then start adding additional events and user-requested events. If property names change, I will try to keep old files working.
