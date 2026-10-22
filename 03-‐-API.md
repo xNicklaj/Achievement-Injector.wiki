@@ -104,7 +104,6 @@ for (uint32_t g = 0; g < api->GetGroupCount(); ++g) {
 ## Versions
 The interface will never be reordered. When I add something it goes at the end, so a plugin compiled against an older header keeps working with newer versions of Achievement Injector. The other way around isn't true, but you don't have to worry about it unless you use something added after 1.4.2: for those I'll say in which version they appear, and you can check `GetVersion()`.
 
-If you used `IAchievementInjectorV1`, `IAchievementInjectorV2` or `RequestInterfaceV2()` from 1.4.2, replace them with `IAchievementInjector` and `RequestInterface()`. Your plugin keeps working as it is, it's only the names that changed.
 
 ## Papyrus
 Papyrus has less than C++ but the basics are there, in `AchievementInjectorScripts`:
