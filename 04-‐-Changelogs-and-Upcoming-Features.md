@@ -1,6 +1,6 @@
 This page will describe the changelog for mod authors. This means that here you won't find informations about bug fixes but about API additions and changes.
 
-## 1.4.2:
+## 1.4.2 (upcoming):
 - You can now use the `ConditionsMet` condition, which triggers when a certain number of the conditions in its list are met. It takes `quantity` and `conditions`, and it can be nested. See Advanced Usage.
 - An achievement is now skipped, with the reason written in the log, if it has no conditions, if any of its conditions is invalid or if any of the plugins it refers to is not loaded. This means you can ship achievements for optional mods in the same json. See Advanced Usage.
 - You can now use the C++ API: an SKSE message that is broadcast when an achievement unlocks, and an interface to check whether an achievement is unlocked, unlock it, and list groups and achievements. See "03 - API".
